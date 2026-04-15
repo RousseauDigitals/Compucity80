@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COMPUCITY 80 — Magasin informatique à Amiens</title>
+  <meta name="description" content="COMPUCITY 80 — Votre expert informatique à Amiens. Réparation PC, vente de matériel, relais colis. 55 Rue du Général Leclerc, 80000 Amiens. ☎ 03 22 91 28 33">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blue: #185FA5;
+      --blue-light: #E6F1FB;
+      --blue-mid: #378ADD;
+      --dark: #1a1a2e;
+      --text: #2C2C2A;
+      --muted: #5F5E5A;
+      --bg: #f8f7f4;
+      --white: #ffffff;
+      --border: rgba(0,0,0,0.08);
+      --orange: #E8650A;
+      --orange-light: #FFF3EA;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--dark);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: #378ADD; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      background: var(--blue-mid);
+      color: #fff !important;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 500 !important;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--dark);
+      color: #fff;
+      padding: 5rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(55,138,221,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 900px; margin: 0 auto; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(55,138,221,0.15);
+      border: 0.5px solid rgba(55,138,221,0.4);
+      color: #85B7EB;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+    .star-icon { color: #FAC775; font-size: 12px; }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 .accent { color: #378ADD; }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--blue-mid);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #185FA5; }
+
+    .btn-secondary {
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      border: 0.5px solid rgba(255,255,255,0.25);
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 0.5px solid rgba(255,255,255,0.1);
+      flex-wrap: wrap;
+    }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 2px;
+      font-weight: 300;
+    }
+
+    /* SERVICES */
+    .section {
+      padding: 5rem 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 300;
+      max-width: 480px;
+      line-height: 1.6;
+      margin-bottom: 3rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .service-card {
+      background: var(--white);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .service-card:hover {
+      border-color: rgba(55,138,221,0.3);
+      transform: translateY(-2px);
+    }
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--blue-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .service-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* AVIS */
+    .reviews-section {
+      background: var(--dark);
+      padding: 5rem 2rem;
+    }
+    .reviews-inner { max-width: 1000px; margin: 0 auto; }
+    .reviews-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .reviews-header .section-title { color: #fff; margin-bottom: 0; }
+    .reviews-header .section-label { color: #85B7EB; }
+
+    .score-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+    .stars-row { color: #FAC775; font-size: 1.1rem; letter-spacing: 2px; }
+    .score-total { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+    .review-card {
+      background: rgba(255,255,255,0.05);
+      border: 0.5px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .review-stars { color: #FAC775; font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .review-text {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.65;
+      font-weight: 300;
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .review-author { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--blue-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .author-name { font-size: 0.85rem; font-weight: 500; color: rgba(255,255,255,0.85); }
+    .author-date { font-size: 0.75rem; color: rgba(255,255,255,0.35); }
+
+    /* INFO */
+    .info-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .info-block h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.3px;
+    }
+    .info-row { display: flex; gap: 12px; margin-bottom: 1.25rem; align-items: flex-start; }
+    .info-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--blue-light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .info-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    .info-value { font-size: 0.95rem; color: var(--text); font-weight: 400; line-height: 1.5; }
+    .info-value a { color: var(--blue); text-decoration: none; }
+
+    .hours-table { width: 100%; font-size: 0.88rem; border-collapse: collapse; margin-top: 0.5rem; }
+    .hours-table td { padding: 5px 0; border-bottom: 0.5px solid var(--border); }
+    .hours-table td:last-child { text-align: right; color: var(--muted); }
+
+    .closed-badge {
+      background: #FCEBEB;
+      color: #A32D2D;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .badges-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.5rem; }
+    .badge {
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .badge.orange { background: var(--orange-light); color: var(--orange); }
+
+    .map-placeholder {
+      background: linear-gradient(135deg, #E6F1FB 0%, #B5D4F4 100%);
+      border-radius: 12px;
+      height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border: 0.5px solid rgba(55,138,221,0.2);
+    }
+    .map-pin {
+      width: 40px;
+      height: 40px;
+      background: var(--blue-mid);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      position: relative;
+      margin-bottom: 1rem;
+    }
+    .map-pin::after {
+      content: '';
+      width: 16px;
+      height: 16px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .map-address {
+      font-size: 0.85rem;
+      color: var(--blue);
+      font-weight: 500;
+      text-align: center;
+      padding: 0 1.5rem;
+      line-height: 1.5;
+    }
+    .map-btn {
+      margin-top: 1rem;
+      background: var(--blue-mid);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 7px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .contact-box {
+      margin-top: 1.5rem;
+      background: var(--white);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .contact-box h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .contact-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 300;
+      margin-bottom: 1.25rem;
+    }
+
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+      font-weight: 300;
+      border-top: 0.5px solid rgba(255,255,255,0.08);
+    }
+    footer span { color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 680px) {
+      .info-grid { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero-stats { gap: 1.5rem; }
+      .hero { padding: 3rem 1.5rem; }
+      .section { padding: 3rem 1.5rem; }
+      .reviews-section { padding: 3rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">COMPU<span>CITY</span> 80</div>
+  <ul class="nav-links">
+    <li><a href="#">Accueil</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:0322912833" class="nav-cta">03 22 91 28 33</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="star-icon">★</span> 4,3 / 5 — 166 avis Google
+    </div>
+    <h1>Votre expert<br>informatique<br><span class="accent">à Amiens</span></h1>
+    <p>Réparation PC, vente de matériel, relais colis et diagnostic hardware. Une équipe professionnelle, disponible et à l'écoute de vos besoins.</p>
+    <div class="hero-buttons">
+      <a href="tel:0322912833" class="btn-primary">Appeler maintenant</a>
+      <a href="#services" class="btn-secondary">Nos services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">4,3★</div>
+        <div class="stat-label">Note Google</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">166</div>
+        <div class="stat-label">Avis clients</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">55</div>
+        <div class="stat-label">Rue du Gén. Leclerc</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="services">
+  <div class="section">
+    <p class="section-label">Ce que nous faisons</p>
+    <h2 class="section-title">Des services informatiques<br>complets et professionnels</h2>
+    <p class="section-sub">De la réparation à la vente, en passant par le relais colis — tout ce dont vous avez besoin, au même endroit.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Réparation PC</h3>
+        <p>Diagnostic hardware et logiciel, dépannage informatique, remise en état de vos équipements. Résultats rapides et efficaces.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🖥️</div>
+        <h3>Vente de matériel</h3>
+        <p>Ordinateurs, composants, accessoires informatiques — sélection de qualité avec des conseils personnalisés selon votre budget.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📦</div>
+        <h3>Relais colis</h3>
+        <p>Point de retrait et d'envoi de colis pratique en centre-ville d'Amiens. Rapide, pratique, sans rendez-vous.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>Montage & Installation</h3>
+        <p>Assemblage de configurations sur mesure, installation de logiciels et configuration complète de vos équipements.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">♻️</div>
+        <h3>Recyclage électronique</h3>
+        <p>Dépôt responsable de vos anciens appareils électroniques pour un recyclage dans le respect de l'environnement.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏷️</div>
+        <h3>Prix compétitifs</h3>
+        <p>Des tarifs corrects et transparents, sans mauvaise surprise. Conseils honnêtes pour le meilleur rapport qualité-prix.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="avis" class="reviews-section">
+  <div class="reviews-inner">
+    <div class="reviews-header">
+      <div>
+        <p class="section-label">Ce que disent nos clients</p>
+        <h2 class="section-title">Ils nous font confiance</h2>
+      </div>
+      <div style="text-align: right;">
+        <div class="score-num">4,3</div>
+        <div class="stars-row">★★★★☆</div>
+        <div class="score-total">166 avis Google</div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Après moult investigations de mon côté je leur ai confié ma config pour un diagnostic hardware. J'ai été rappelé rapidement. Très bon relais colis. Direct, rapide et efficace !"</p>
+        <div class="review-author">
+          <div class="avatar">JR</div>
+          <div>
+            <div class="author-name">Jonathan R.</div>
+            <div class="author-date">Septembre 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Très bon accueil. Personnel sympathique. Pratique pour les colis. Professionnel pour les réparations PC."</p>
+        <div class="review-author">
+          <div class="avatar">AL</div>
+          <div>
+            <div class="author-name">Arnahud L.</div>
+            <div class="author-date">Mars 2025</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Boutique au top, vendeur sympa et attentif au besoin client, extrêmement bien conseillé, prix correct. Vous pouvez y aller les yeux fermés !"</p>
+        <div class="review-author">
+          <div class="avatar">OL</div>
+          <div>
+            <div class="author-name">Olivier</div>
+            <div class="author-date">Janvier 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background: var(--bg);">
+  <div class="info-grid">
+    <div class="info-block">
+      <h2>Infos pratiques</h2>
+
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Adresse</div>
+          <div class="info-value">55 Rue du Général Leclerc<br>80000 Amiens</div>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-label">Téléphone</div>
+          <div class="info-value"><a href="tel:0322912833">03 22 91 28 33</a></div>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-icon">🕐</div>
+        <div>
+          <div class="info-label">Horaires</div>
+          <table class="hours-table">
+            <tr><td>Lundi</td><td>10h15 – 19h00</td></tr>
+            <tr><td>Mardi</td><td>10h15 – 19h00</td></tr>
+            <tr><td>Mercredi</td><td>10h15 – 19h00</td></tr>
+            <tr><td>Jeudi</td><td>10h15 – 19h00</td></tr>
+            <tr><td>Vendredi</td><td>10h15 – 19h00</td></tr>
+            <tr><td>Samedi</td><td>10h15 – 18h00</td></tr>
+            <tr><td>Dimanche</td><td><span class="closed-badge">Fermé</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-row" style="margin-top: 1.5rem;">
+        <div class="info-icon">💳</div>
+        <div>
+          <div class="info-label">Paiements acceptés</div>
+          <div class="badges-wrap">
+            <span class="badge">Carte bancaire</span>
+            <span class="badge">Carte de débit</span>
+            <span class="badge">Paiement NFC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-icon">♿</div>
+        <div>
+          <div class="info-label">Accessibilité</div>
+          <div class="badges-wrap">
+            <span class="badge orange">Entrée PMR</span>
+            <span class="badge orange">Parking PMR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="map-placeholder">
+        <div class="map-pin"></div>
+        <div class="map-address">55 Rue du Général Leclerc<br>80000 Amiens</div>
+        <a href="https://maps.google.com/?q=SAS+COMPUCITY+80+55+Rue+du+Général+Leclerc+Amiens" class="map-btn" target="_blank">Ouvrir dans Maps</a>
+      </div>
+
+      <div class="contact-box">
+        <h3>Besoin d'un renseignement ?</h3>
+        <p>Notre équipe est disponible du lundi au samedi pour répondre à toutes vos questions.</p>
+        <a href="tel:0322912833" class="btn-primary" style="font-size: 0.9rem; padding: 12px 22px;">03 22 91 28 33</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>COMPUCITY 80</span> — 55 Rue du Général Leclerc, 80000 Amiens &nbsp;·&nbsp; 03 22 91 28 33 &nbsp;·&nbsp; Magasin informatique
+</footer>
+
+</body>
+</html>
